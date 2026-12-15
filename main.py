@@ -41,7 +41,11 @@ def webhook():
 def webhook():
     data = request.json
     try:
-        msg = data['messageData']['textMessageData']['textMessage']
+       md = data['messageData']
+       if md['typeMessage'] == 'textMessage':
+           msg = md['textMessageData']['textMessage']
+       else:
+           msg = md['extendedTextMessageData']['text']
         chat_id = data['senderData']['chatId']
         send_whatsapp(chat_id, "Привет! Я бот кофейни Алтын ☕ Меню: Латте 250, Капучино 220, Американо 180. Что хочешь?")
     except:
