@@ -27,6 +27,19 @@ def send_whatsapp(chat_id, text):
 @app.route("/", methods=["POST"])
 def webhook():
     data = request.json
+    print("ПРИШЛО:", data, flush=True)
+    try:
+        msg = data['messageData']['textMessageData']['textMessage']
+        chat_id = data['senderData']['chatId']
+        print("ОТПРАВЛЯЮ в", chat_id, flush=True)
+        send_whatsapp(chat_id, "Привет! Я бот кофейни Алтын ☕ Меню: Латте 250, Капучино 220, Американо 180. Что хочешь?")
+        print("ОТПРАВЛЕНО", flush=True)
+    except Exception as e:
+        print("ОШИБКА:", e, flush=True)
+    
+    return "ok"
+def webhook():
+    data = request.json
     try:
         msg = data['messageData']['textMessageData']['textMessage']
         chat_id = data['senderData']['chatId']
