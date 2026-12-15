@@ -6,9 +6,9 @@ import os
 app = Flask(__name__)
 
 # Ключи теперь берем из настроек Render, а не из кода!
-GREEN_ID = os.environ.get("710722849075")
-GREEN_TOKEN = os.environ.get("70e232ed5fb54f80ac43ff1c512a63e16bee03987b674c6bb1")
-GEMINI_KEY = os.environ.get("AQ.Ab8RN6JTKC_uRWYWZdluCLScEGH8dDrbeYU-CeU6dp28HxbuAA")
+GREEN_ID = os.environ.get("GREEN_ID")
+GREEN_TOKEN = os.environ.get("GREEN_TOKEN")
+GEMINI_KEY = os.environ.get("GEMINI_KEY")
 
 genai.configure(api_key=GEMINI_KEY)
 
@@ -34,7 +34,8 @@ def webhook():
         send_whatsapp(chat_id, response.text)
     except:
         pass
+    
     return "ok"
 
 if __name__ == "__main__":
-    app.run(port=8000)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 8000)))
