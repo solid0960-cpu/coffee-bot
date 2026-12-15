@@ -30,8 +30,7 @@ def webhook():
     try:
         msg = data['messageData']['textMessageData']['textMessage']
         chat_id = data['senderData']['chatId']
-        response = model.generate_content(msg)
-        send_whatsapp(chat_id, response.text)
+        send_whatsapp(chat_id, "Привет! Я бот кофейни Алтын ☕ Меню: Латте 250, Капучино 220, Американо 180. Что хочешь?")
     except:
         pass
     
